@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+@theme {
+  /* Soft brutalism color system - strictly monochrome black & white */
+  --color-paper: #F5F4F0;
+  /* Off-white warm paper tone */
+  --color-ink: #111110;
+  /* Near-black ink tone */
+
+  --color-paper-dark: #111110;
+  --color-ink-dark: #F5F4F0;
+
+  /* Typography variables */
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+  --font-signature: var(--font-signature), "Allura", cursive;
+
+  /* 
+   * Spacing & Layout Scale Conventions:
+   * - Max Content Container: max-w-4xl (896px) for centered visual focus
+   * - Section Margins: Horizontal padding (px-6 md:px-8)
+   * - Section Padding: Large vertical spacing (py-16 md:py-24) to create editorial whitespace
+   */
+}
+
+:root,
+[data-theme="light"] {
+  --color-paper: #F5F4F0;
+  --color-ink: #111110;
+}
+
+[data-theme="dark"] {
+  --color-paper: #111110;
+  --color-ink: #F5F4F0;
+}
+
+/* ── Smooth scrolling architecture ─────────────────────────────────────────
+   html and body allow natural vertical scrolling with Lenis.
+*/
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body), sans-serif;
+  min-height: 100vh;
+}
+
+/* Theme crossfade: the two theme tokens are registered as typed colors so a
+   single transition on :root interpolates them. Every themed element reads
+   var(--color-paper/--color-ink), so the whole page (including gradients and
+   opacity-mixed colors) fades together on one eased timeline instead of
+   hundreds of per-element transitions. */
+@property --color-paper {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #F5F4F0;
+}
+
+@property --color-ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #111110;
+}
+
+:root {
+  transition: --color-paper 700ms cubic-bezier(0.45, 0, 0.55, 1),
+              --color-ink 700ms cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+/* Invert Hover mechanic (Core Interaction Primitive) */
+@utility hover-invert {
+  transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),
+    color 200ms cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  &:hover {
+    background-color: var(--color-ink) !important;
+    color: var(--color-paper) !important;
+    border-color: var(--color-paper) !important;
+  }
+}
+
+/* Custom cursor: hide the system cursor ONLY on fine-pointer (mouse) devices.
+   Touch devices see their normal cursor. The JS component also renders only on
+   these devices (the CSS and JS conditions mirror each other). */
+@media (hover: hover) and (pointer: fine) {
+
+  html,
+  * {
+    cursor: none !important;
+  }
+
+  /* Restore default system cursor over iframe widgets (e.g., Cal.com) */
+  iframe,
+  #my-cal-inline-30min,
+  #my-cal-inline-30min *,
+  [data-cursor="none"],
+  [data-cursor="none"] * {
+    cursor: auto !important;
+  }
+}
+
+/* Hide navigation button when modals are open */
+body.hide-nav #global-nav-button {
+  display: none !important;
+}
+
+/* ── Fixes for specific screen sizes ─────────────────────────────────────────
+   Each block only applies to sizes where something was cut off or overlapping.
+   Upright phones from 360px, and screens 1166px and wider, are not touched. */
+
+/* Very narrow phones, and phones held sideways: give timeline entries room */
+@media (max-width: 359px), (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+  #timeline {
+    min-height: 3900px !important;
+  }
+}
+
+/* Phones held sideways: fit the hero in the screen, put project text beside its image */
+@media (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+  #hero > div {
+    padding-block: 0.75rem;
+  }
+  #hero h1 {
+    margin-bottom: 0.5rem;
+  }
+  #hero h1 span {
+    font-size: 21vh;
+  }
+  #hero a {
+    width: 5rem;
+    height: 5rem;
+  }
+  #hero p {
+    font-size: 1rem;
+  }
+  .fit-projects-title {
+    top: 3vh;
+  }
+  .fit-projects-title div,
+  .fit-projects-title h2 {
+    margin-bottom: 0;
+  }
+  .fit-projects-title h2 {
+    font-size: 1.75rem;
+    line-height: 1.2;
+  }
+  .fit-project {
+    flex-direction: row;
+    gap: 1.25rem;
+    width: 560px;
+    padding: 1.25rem;
+  }
+  .fit-project > div:first-child {
+    width: 45%;
+    flex-shrink: 0;
+    margin-bottom: 0;
+  }
+}
+
+/* Upright tablets: keep the two widest right-hand logos on screen */
+@media (min-width: 768px) and (max-width: 1165px) {
+  .fit-logo[src*="MUJ"],
+  .fit-logo[src*="Luthra"] {
+    height: auto;
+    max-height: 4rem;
+  }
+  .fit-logo[src*="MUJ"] {
+    max-width: calc(23vw - 46px);
+  }
+  .fit-logo[src*="Luthra"] {
+    max-width: calc(20vw - 48px);
+  }
+}
+
+/* Large upright tablets: desktop layout with slightly smaller pieces */
+@media (min-width: 1024px) and (max-width: 1165px) {
+  .fit-photos > div {
+    transform: scale(0.7);
+    transform-origin: left center;
+  }
+  .fit-closing {
+    font-size: 5.6vw;
+  }
+  .fit-certs {
+    grid-template-columns: 240px 1fr 240px;
+    column-gap: 1.5rem;
+  }
+  .fit-certs h2 {
+    font-size: 2.875rem;
+  }
+  .fit-cert-card {
+    width: 240px;
+  }
+}

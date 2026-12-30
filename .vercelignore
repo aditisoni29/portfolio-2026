@@ -1,0 +1,12 @@
+# Not part of the website
+.DS_Store
+/originals
+/docs
+/watchdog-test
+/public/watchdog-test
+
+# Images the site does not use
+/public/media/mountains-1.jpg
+/public/media/leaves-1.jpg
+/public/media/leaves-2.jpg
+/public/media/leaves-3.jpg

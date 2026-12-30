@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 203 203">
+  <!--
+    I-beam text cursor shape.
+    Caps:  x 60–143 (83px wide), top y 8–28, bottom y 175–195
+    Stem:  x 88–115 (27px wide), y 28–175
+    Centered at 101.5, 101.5 within a 203x203 viewbox.
+    Used by CustomCursor.tsx for morphing via flubber path interpolation.
+  -->
+  <path
+    d="M 60,8 H 143 V 28 H 115 V 175 H 143 V 195 H 60 V 175 H 88 V 28 H 60 Z"
+    fill="currentColor"
+  />
+</svg>
